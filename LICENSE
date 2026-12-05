@@ -1,0 +1,43 @@
+SiteGuard — Scoped Copyright & License Statement
+
+Copyright (c) 2026 Sneha Dixit. All Rights Reserved (for original SiteGuard components).
+
+1. ORIGINAL SITEGUARD COMPONENTS
+--------------------------------------------------------------------------------
+Original software modules, engineering additions, redesigned user interface,
+security subsystems, multi-camera orchestration, spatial danger-zone logic,
+verification tests, scripts, and original documentation authored for SiteGuard
+— AI-Based Construction Site PPE Compliance and Spatial Safety Monitoring are:
+
+    Copyright (c) 2026 Sneha Dixit. All Rights Reserved.
+
+Academic evaluation, inspection, and educational defense of this repository by
+faculty, examiners, and authorized reviewers are expressly permitted. Any other
+reproduction, redistribution, or commercial use of the original SiteGuard
+components requires prior written permission from the copyright holder, except
+where overridden by applicable third-party open-source licenses below.
+
+2. INHERITED UPSTREAM MIT COMPONENTS
+--------------------------------------------------------------------------------
+SiteGuard originated from the open-source MIT-licensed repository
+"Construction-PPE-Detection" (Copyright (c) 2025 Ansari Majid Ali). Baseline
+derived modules, inherited model weights (Model/ppe.pt), visual media assets
+(Visuals/*, test_assets/*), legacy reference scripts (legacy/), and baseline
+tests remain licensed under the MIT License. The full MIT copyright and
+permission notice is preserved in THIRD_PARTY_NOTICES.md and must remain intact
+in all copies or substantial portions of those inherited materials.
+
+3. THIRD-PARTY & COPYLEFT RUNTIME DEPENDENCIES
+--------------------------------------------------------------------------------
+Executing or redistributing the full combined environment incorporates external
+libraries and pre-trained models governed by their own licenses (see
+THIRD_PARTY_NOTICES.md), including:
+  - ultralytics (AGPL-3.0): Loaded when using the PyTorch (.pt) inference
+    backend or ONNX export scripts. Any networked deployment or redistribution
+    that incorporates ultralytics is subject to GNU AGPL-3.0 unless disabled
+    in favor of ONNX Runtime (.onnx) inference or covered by an Ultralytics
+    Commercial License.
+  - fpdf2 (LGPL-3.0-only): Dynamically imported PDF reporting library.
+
+No ownership is claimed over upstream code, pre-trained weights, datasets, or
+third-party libraries.

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteGuard — Construction Site PPE Compliance &amp; Safety Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css?v=3.1.0" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Left Navigation Rail -->
+    <aside id="side-rail" class="side-rail">
+      <div>
+        <div class="flex items-center justify-between px-4 py-4 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#D97706" />
+              <path d="M6.5 14.5C6.5 11.46 8.96 9 12 9C15.04 9 17.5 11.46 17.5 14.5H6.5Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M12 6.5V9M5 14.5H19" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="text-sm font-semibold tracking-tight text-white">SiteGuard</div>
+              <div class="text-[11px] text-slate-400">PPE &amp; Zone Monitor</div>
+            </div>
+          </div>
+          <button id="btn-close-rail" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="Close navigation">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav class="p-3 space-y-1" aria-label="Primary">
+          <button data-tab="live" class="nav-item active">
+            <span class="flex items-center gap-2.5"><span class="nav-indicator"></span><i data-lucide="video" class="w-4 h-4"></i>Live Monitor</span>
+          </button>
+          <button data-tab="lab" class="nav-item">
+            <span class="flex items-center gap-2.5"><span class="nav-indicator"></span><i data-lucide="upload" class="w-4 h-4"></i>Upload Inspector</span>
+          </button>
+          <button data-tab="analytics" class="nav-item">
+            <span class="flex items-center gap-2.5"><span class="nav-indicator"></span><i data-lucide="bar-chart-2" class="w-4 h-4"></i>Analytics &amp; Reports</span>
+          </button>
+          <button data-tab="violations" class="nav-item">
+            <span class="flex items-center gap-2.5"><span class="nav-indicator"></span><i data-lucide="shield-alert" class="w-4 h-4"></i>Incident Log</span>
+            <span id="nav-open-badge" class="hidden rounded px-1.5 py-0.5 text-[10px] font-semibold bg-red-600 text-white tabular">0</span>
+          </button>
+          <button data-tab="system" class="nav-item">
+            <span class="flex items-center gap-2.5"><span class="nav-indicator"></span><i data-lucide="cpu" class="w-4 h-4"></i>Engine &amp; Telemetry</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Rail Footer Status -->
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <div id="health-status" class="flex items-center gap-2 px-2 py-1.5 rounded bg-slate-900/80 text-xs text-slate-300">
+          <span id="health-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="health-text" class="truncate">Connecting…</span>
+        </div>
+        <button id="btn-alarm-toggle" class="nav-item text-xs py-1.5">
+          <span class="flex items-center gap-2"><i data-lucide="volume-x" class="w-3.5 h-3.5"></i><span id="alarm-label">Audio Alert: Off</span></span>
+        </button>
+        <div id="supervisor-session" class="pt-1 border-t border-slate-800/80 space-y-1">
+          <a id="link-supervisor-login" href="/login" class="nav-item text-xs py-1.5">
+            <span class="flex items-center gap-2"><i data-lucide="log-in" class="w-3.5 h-3.5"></i><span>Supervisor Login</span></span>
+          </a>
+          <div id="signed-in-box" class="hidden flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-slate-900 text-xs">
+            <div class="min-w-0">
+              <div id="signed-in-user" class="font-medium text-white truncate">supervisor</div>
+              <div id="signed-in-role" class="text-[10px] text-amber-400 uppercase tracking-wide">Supervisor</div>
+            </div>
+            <button id="btn-sign-out" class="text-[11px] text-slate-400 hover:text-white shrink-0" title="Sign out">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="flex items-center gap-3">
+          <button id="btn-open-rail" class="lg:hidden btn btn-sm" aria-label="Open navigation">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 id="page-title" class="text-[15px] font-semibold text-gray-900 tracking-tight">Live Monitor</h1>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btn-demo-start" class="btn btn-primary btn-sm">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> Run Demo Video
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-body">
+        <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- TAB 1: LIVE MONITOR                                             -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <section id="tab-live" class="tab-panel space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+            <!-- Video Feed & Zone Controls (7 cols) -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="panel overflow-hidden">
+                <div class="panel-header">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <select id="camera-select" class="select min-w-[220px]" aria-label="Select camera source">
+                      <option value="">Select camera feed…</option>
+                    </select>
+                    <button id="btn-test-cam" disabled class="btn btn-sm" title="Test camera connectivity">
+                      <i data-lucide="activity" class="w-3.5 h-3.5"></i> Test
+                    </button>
+                    <button id="btn-start" disabled class="btn btn-primary btn-sm">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i> Start
+                    </button>
+                    <button id="btn-stop" disabled class="btn btn-sm">
+                      <i data-lucide="square" class="w-3.5 h-3.5"></i> Stop
+                    </button>
+                    <button id="btn-edit-cam" disabled class="btn btn-sm" title="Edit camera configuration">
+                      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Edit
+                    </button>
+                    <button id="btn-delete-cam" disabled class="btn btn-sm btn-ghost-danger" title="Remove camera">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span id="delete-cam-label">Delete</span>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="selected-source-badge" class="hidden badge badge-neutral"></span>
+                    <button id="btn-toggle-add-cam" class="btn btn-primary btn-sm">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Camera
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Stream Stage -->
+                <div class="video-stage">
+                  <span id="stream-mode-pill" class="hidden absolute top-2.5 left-2.5 z-10 badge badge-info shadow">Prerecorded</span>
+                  <img id="stream-img" src="" alt="Live camera feed" class="hidden w-full max-h-[500px] object-contain select-none" />
+                  <canvas id="zone-canvas" class="hidden absolute inset-0 w-full h-full"></canvas>
+                  <div id="stream-placeholder" class="py-20 px-6 text-center max-w-sm">
+                    <i data-lucide="video-off" class="w-8 h-8 text-slate-500 mx-auto mb-2.5"></i>
+                    <p id="placeholder-title" class="text-sm font-medium text-slate-200">No active camera stream</p>
+                    <p id="placeholder-subtitle" class="text-xs text-slate-400 mt-1">Choose a registered camera and press Start, click <strong class="text-white">Add Camera</strong>, or run <strong class="text-white">Run Demo Video</strong>.</p>
+                  </div>
+                </div>
+
+                <!-- Unified Telemetry Bar -->
+                <div class="telemetry-strip">
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Compliance</div>
+                    <div id="cnt-compliance" class="text-base font-semibold text-gray-900 tabular mt-0.5">—</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Workers</div>
+                    <div id="cnt-person" class="text-base font-semibold text-gray-900 tabular mt-0.5">—</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Hardhats</div>
+                    <div id="cnt-hardhat" class="text-base font-semibold text-gray-900 tabular mt-0.5">—</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Safety Vests</div>
+                    <div id="cnt-vest" class="text-base font-semibold text-gray-900 tabular mt-0.5">—</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Machinery</div>
+                    <div id="cnt-machinery" class="text-base font-semibold text-gray-900 tabular mt-0.5">—</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="text-[11px] text-gray-500">Throughput</div>
+                    <div id="cnt-fps" class="text-base font-semibold text-gray-900 mono mt-0.5">—</div>
+                  </div>
+                </div>
+
+                <!-- Danger Zone Toolbar -->
+                <div class="border-t border-[#e2e5eb] bg-[#f9fafb] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btn-draw-zone" disabled class="btn btn-sm">
+                      <i data-lucide="pentagon" class="w-3.5 h-3.5"></i> Draw Danger Zone
+                    </button>
+                    <div id="zone-editor-controls" class="hidden flex items-center gap-2 flex-wrap">
+                      <input id="zone-name-input" type="text" class="input w-40" placeholder="Zone name (e.g. Crane)" value="Crane Swing Zone" />
+                      <select id="zone-type-select" class="select">
+                        <option value="restricted">Restricted</option>
+                        <option value="crane">Crane Swing</option>
+                        <option value="excavation">Excavation</option>
+                      </select>
+                      <button id="btn-save-zone" class="btn btn-primary btn-sm">Save Polygon</button>
+                      <button id="btn-cancel-zone" class="btn btn-sm">Cancel</button>
+                      <span id="zone-points-count" class="text-xs text-amber-700 font-medium tabular">Click 3+ points on feed</span>
+                    </div>
+                  </div>
+                  <div id="zones-list" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Worker Roster (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="panel overflow-hidden">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="text-sm font-semibold text-gray-900">Worker Compliance</h2>
+                    <p class="text-[11px] text-gray-500">Per-ID smoothed PPE &amp; spatial status</p>
+                  </div>
+                  <span class="badge badge-neutral tabular">Tracked: <span id="cnt-tracked">0</span></span>
+                </div>
+                <div class="overflow-y-auto max-h-[540px]">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Hardhat</th>
+                        <th>Vest</th>
+                        <th>Spatial</th>
+                        <th class="text-right">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="workers-tbody">
+                      <tr>
+                        <td colspan="5" class="py-10 text-center text-gray-500">
+                          Start a feed to view live tracked worker status.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Registered Camera Fleet Management Grid -->
+          <div class="panel overflow-hidden">
+            <div class="panel-header">
+              <div>
+                <h2 class="text-sm font-semibold text-gray-900">Camera Fleet &amp; Source Registry</h2>
+                <p id="fleet-summary-text" class="text-[11px] text-gray-500">Persistent RTSP streams, host webcams, demo feeds, and prerecorded sources.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-fleet-add-cam" type="button" class="btn btn-primary btn-sm">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Camera
+                </button>
+                <button id="btn-refresh-fleet" type="button" class="btn btn-sm">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Status
+                </button>
+              </div>
+            </div>
+            <div id="fleet-error-banner" class="hidden border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700"></div>
+            <div id="fleet-grid" class="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div class="col-span-full py-8 text-center text-xs text-gray-500">Loading camera registry…</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- TAB 2: UPLOAD INSPECTOR                                         -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <section id="tab-lab" class="tab-panel hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+            <!-- Image Inspector -->
+            <div class="panel p-5 space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-semibold text-gray-900">Single-Frame Image Inspector</h2>
+                  <p class="text-xs text-gray-500 mt-0.5">Runs YOLOv8 PPE detection, pose keypoint matching, and machinery proximity checks.</p>
+                </div>
+              </div>
+
+              <form id="image-upload-form" class="border border-dashed border-[#cbd2de] rounded-lg p-4 bg-[#f9fafb] flex flex-wrap items-center justify-between gap-3">
+                <input id="image-file-input" type="file" accept="image/*" required class="text-xs text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-[#cbd2de] file:bg-white file:text-xs file:font-medium file:text-gray-800 hover:file:bg-gray-50" />
+                <button type="submit" id="btn-analyze-image" class="btn btn-primary btn-sm">Analyze Image</button>
+              </form>
+
+              <div id="image-result-box" class="hidden space-y-3">
+                <div class="bg-[#0b0f17] rounded-md overflow-hidden border border-[#e2e5eb]">
+                  <img id="image-annotated-preview" src="" alt="Annotated inspection output" class="w-full max-h-[360px] object-contain mx-auto" />
+                </div>
+                <div id="image-metrics-bar" class="grid grid-cols-4 border border-[#e2e5eb] rounded-md divide-x divide-[#e2e5eb] text-center"></div>
+                <div class="border border-[#e2e5eb] rounded-md overflow-hidden">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Worker</th>
+                        <th>Hardhat</th>
+                        <th>Vest</th>
+                        <th>Proximity</th>
+                        <th class="text-right">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody id="image-workers-list"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Inspector -->
+            <div class="panel p-5 space-y-4">
+              <div>
+                <h2 class="text-sm font-semibold text-gray-900">Video Clip Batch Inspector</h2>
+                <p class="text-xs text-gray-500 mt-0.5">Processes up to 120 frames with Hungarian IoU tracking and temporal smoothing.</p>
+              </div>
+
+              <form id="video-upload-form" class="border border-dashed border-[#cbd2de] rounded-lg p-4 bg-[#f9fafb] flex flex-wrap items-center justify-between gap-3">
+                <input id="video-file-input" type="file" accept="video/*" required class="text-xs text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-[#cbd2de] file:bg-white file:text-xs file:font-medium file:text-gray-800 hover:file:bg-gray-50" />
+                <button type="submit" id="btn-analyze-video" class="btn btn-primary btn-sm">Process Video</button>
+              </form>
+
+              <div id="video-status" class="hidden rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+                Processing video frames. Larger clips may take 10–20 seconds…
+              </div>
+
+              <div id="video-result-box" class="hidden space-y-3">
+                <div id="video-metrics-bar" class="grid grid-cols-2 sm:grid-cols-4 border border-[#e2e5eb] rounded-md divide-x divide-[#e2e5eb] text-center"></div>
+                <div>
+                  <a id="video-download-link" href="#" target="_blank" class="btn btn-primary btn-sm">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Annotated MP4
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- TAB 3: ANALYTICS & REPORTS                                      -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <section id="tab-analytics" class="tab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-gray-600">Aggregated incident metrics, compliance rates, and audit-ready exports.</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="analytics-camera-filter" class="select" aria-label="Filter analytics by camera">
+                <option value="">All Cameras</option>
+              </select>
+              <a id="analytics-export-csv" href="/api/v1/violations/export" class="btn btn-sm">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export CSV
+              </a>
+              <a id="analytics-export-pdf" href="/api/v1/violations/report/pdf" class="btn btn-primary btn-sm">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Download PDF Audit Report
+              </a>
+            </div>
+          </div>
+
+          <!-- Single Unified Summary Strip -->
+          <div class="panel grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#e2e5eb]">
+            <div class="p-4">
+              <div class="text-xs text-gray-500">Total Violations</div>
+              <div id="kpi-total" class="text-xl font-semibold text-gray-900 tabular mt-1">0</div>
+            </div>
+            <div class="p-4">
+              <div class="text-xs text-gray-500">Open Incidents</div>
+              <div id="kpi-open" class="text-xl font-semibold text-red-700 tabular mt-1">0</div>
+            </div>
+            <div class="p-4">
+              <div class="text-xs text-gray-500">Resolution Rate</div>
+              <div id="kpi-res-rate" class="text-xl font-semibold text-emerald-700 tabular mt-1">100%</div>
+            </div>
+            <div class="p-4">
+              <div class="text-xs text-gray-500">Live Site Compliance</div>
+              <div id="kpi-compliance" class="text-xl font-semibold text-gray-900 tabular mt-1">100%</div>
+            </div>
+            <div class="p-4">
+              <div class="text-xs text-gray-500">Avg Inference Latency</div>
+              <div id="kpi-latency" class="text-xl font-semibold text-gray-900 mono mt-1">0 ms</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="panel p-4 lg:col-span-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-3">Hourly Violation Trend</h2>
+              <div class="h-64"><canvas id="chart-timeseries"></canvas></div>
+            </div>
+            <div class="panel p-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-3">Breakdown by Category</h2>
+              <div class="h-64"><canvas id="chart-types"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- TAB 4: INCIDENT LOG                                             -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <section id="tab-violations" class="tab-panel hidden space-y-4">
+          <div class="panel overflow-hidden">
+            <div class="panel-header">
+              <div class="flex items-center gap-2 flex-wrap">
+                <select id="filter-camera" class="select" aria-label="Filter by camera">
+                  <option value="">All Cameras</option>
+                </select>
+                <select id="filter-status" class="select" aria-label="Filter by status">
+                  <option value="">All Statuses</option>
+                  <option value="false">Open Only</option>
+                  <option value="true">Resolved Only</option>
+                </select>
+                <select id="filter-type" class="select" aria-label="Filter by violation type">
+                  <option value="">All Types</option>
+                  <option value="NO-Hardhat">NO-Hardhat</option>
+                  <option value="NO-Safety Vest">NO-Safety Vest</option>
+                  <option value="NO-Mask">NO-Mask</option>
+                  <option value="Zone-Intrusion">Zone-Intrusion</option>
+                  <option value="Machinery-Proximity">Machinery-Proximity</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="/api/v1/violations/export" class="btn btn-sm">CSV</a>
+                <a href="/api/v1/violations/report/pdf" class="btn btn-primary btn-sm">PDF Report</a>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[580px]">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Camera</th>
+                    <th>Worker</th>
+                    <th>Violation</th>
+                    <th>Severity</th>
+                    <th>Conf</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="violations-tbody">
+                  <tr><td colspan="8" class="py-10 text-center text-gray-500">Loading incident log…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- TAB 5: ENGINE & TELEMETRY                                       -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <section id="tab-system" class="tab-panel hidden space-y-4">
+          <div class="panel overflow-hidden">
+            <div class="panel-header">
+              <div>
+                <h2 class="text-sm font-semibold text-gray-900">Runtime Configuration &amp; Inference Telemetry</h2>
+                <p class="text-xs text-gray-500">Active model backend, safety rule thresholds, and observability endpoints.</p>
+              </div>
+              <a href="/api/v1/metrics/prometheus" target="_blank" class="btn btn-sm">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Prometheus Metrics
+              </a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="w-1/3">Parameter</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="telemetry-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Evidence Frame Dialog -->
+  <dialog id="frame-dialog" class="app-dialog w-full max-w-3xl">
+    <div class="panel-header">
+      <h3 class="text-sm font-semibold text-gray-900">Captured Evidence Snapshot</h3>
+      <button id="close-frame-modal" class="btn btn-sm" aria-label="Close dialog">Close</button>
+    </div>
+    <div class="p-4 bg-[#0b0f17] text-center">
+      <img id="modal-frame-img" src="" alt="Violation evidence frame" class="mx-auto max-h-[70vh] rounded" />
+    </div>
+  </dialog>
+
+  <!-- Resolve Incident Dialog -->
+  <dialog id="resolve-dialog" class="app-dialog w-full max-w-md">
+    <div class="panel-header">
+      <h3 class="text-sm font-semibold text-gray-900">Resolve Safety Incident</h3>
+      <button id="close-resolve-modal" class="btn btn-sm" aria-label="Close dialog">Cancel</button>
+    </div>
+    <form id="resolve-form" class="p-4 space-y-3">
+      <input type="hidden" id="resolve-violation-id" />
+      <div>
+        <label for="resolve-by" class="block text-xs font-medium text-gray-700 mb-1">Resolved By</label>
+        <input id="resolve-by" type="text" value="Site Safety Officer" required class="input w-full" />
+      </div>
+      <div>
+        <label for="resolve-note" class="block text-xs font-medium text-gray-700 mb-1">Corrective Action Note</label>
+        <textarea id="resolve-note" rows="3" placeholder="e.g. Worker equipped hardhat and acknowledged alert" class="w-full rounded-md border border-[#cbd2de] p-2.5 text-xs text-gray-900"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="cancel-resolve-btn" class="btn btn-sm">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Confirm Resolution</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Camera Onboarding & Edit Dialog -->
+  <dialog id="camera-modal" class="app-dialog w-full max-w-xl" aria-labelledby="camera-modal-title">
+    <div class="panel-header">
+      <h3 id="camera-modal-title" class="text-sm font-semibold text-gray-900">Add Camera Source</h3>
+      <button type="button" id="close-camera-modal" class="btn btn-sm" aria-label="Close camera modal">Close</button>
+    </div>
+    <form id="camera-modal-form" class="p-4 space-y-3">
+      <input type="hidden" id="modal-cam-id" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="modal-cam-name" class="block text-xs font-medium text-gray-700 mb-1">Camera Name <span class="text-red-600">*</span></label>
+          <input id="modal-cam-name" type="text" class="input w-full" placeholder="North Crane Gate" required maxlength="100" />
+        </div>
+        <div>
+          <label for="modal-cam-location" class="block text-xs font-medium text-gray-700 mb-1">Location / Site Zone</label>
+          <input id="modal-cam-location" type="text" class="input w-full" placeholder="Sector B · Tower Crane 2" maxlength="120" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="modal-cam-type" class="block text-xs font-medium text-gray-700 mb-1">Source Type <span class="text-red-600">*</span></label>
+          <select id="modal-cam-type" class="select w-full">
+            <option value="rtsp">RTSP / IP Network Camera</option>
+            <option value="webcam">Server Host Webcam (OpenCV)</option>
+            <option value="file">Prerecorded Video Source</option>
+          </select>
+        </div>
+        <div>
+          <label for="modal-cam-visibility" class="block text-xs font-medium text-gray-700 mb-1">Access Scope</label>
+          <select id="modal-cam-visibility" class="select w-full">
+            <option value="site">Site-Wide (All Authorized Roles)</option>
+            <option value="private">Private (Owner / Admin Only)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- RTSP Configuration Group -->
+      <div id="group-rtsp" class="space-y-2.5 rounded-md border border-[#e2e5eb] bg-[#f9fafb] p-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-9">
+            <label for="modal-rtsp-url" class="block text-xs font-medium text-gray-700 mb-1">RTSP / RTSPS Stream URL <span class="text-red-600">*</span></label>
+            <input id="modal-rtsp-url" type="text" class="input w-full mono" placeholder="rtsp://192.168.1.50:554/stream1" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="modal-cam-timeout" class="block text-xs font-medium text-gray-700 mb-1">Timeout (s)</label>
+            <input id="modal-cam-timeout" type="number" min="1" max="60" step="1" value="8" class="input w-full tabular" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="modal-rtsp-user" class="block text-xs font-medium text-gray-700 mb-1">Camera Username (Optional)</label>
+            <input id="modal-rtsp-user" type="text" autocomplete="off" class="input w-full" placeholder="camera-operator" />
+          </div>
+          <div>
+            <label for="modal-rtsp-pass" class="block text-xs font-medium text-gray-700 mb-1">Camera Password (Optional)</label>
+            <div class="flex gap-1">
+              <input id="modal-rtsp-pass" type="password" autocomplete="new-password" class="input w-full" placeholder="Encrypted at rest" />
+              <button type="button" id="btn-toggle-rtsp-pass" class="btn btn-sm" aria-label="Show camera password">Show</button>
+            </div>
+          </div>
+        </div>
+        <div id="rtsp-clear-creds-row" class="hidden flex items-center gap-2 text-xs text-gray-600">
+          <input id="modal-clear-creds" type="checkbox" class="rounded border-gray-300" />
+          <label for="modal-clear-creds">Remove saved RTSP credentials from this camera</label>
+        </div>
+        <p class="text-[11px] text-gray-500">Credentials are encrypted at rest and never exposed back to the browser. Private-LAN IPs require server policy allowlisting.</p>
+      </div>
+
+      <!-- Server Webcam Group -->
+      <div id="group-webcam" class="hidden space-y-2.5 rounded-md border border-[#e2e5eb] bg-[#f9fafb] p-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label for="modal-webcam-index" class="block text-xs font-medium text-gray-700">Host OpenCV Device Index (0–16)</label>
+          <button type="button" id="btn-scan-webcams" class="btn btn-sm">Scan Server Webcams</button>
+        </div>
+        <input id="modal-webcam-index" type="number" min="0" max="16" value="0" class="input w-full mono" />
+        <div id="webcam-scan-results" class="text-[11px] text-gray-600 space-y-1"></div>
+        <p class="text-[11px] text-gray-500">Note: Scans USB/integrated cameras directly attached to the SiteGuard backend host machine, not browser client devices.</p>
+      </div>
+
+      <!-- Prerecorded File Group -->
+      <div id="group-file" class="hidden space-y-2.5 rounded-md border border-[#e2e5eb] bg-[#f9fafb] p-3">
+        <div id="file-mode-row" class="flex items-center gap-4 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="file-source-mode" value="upload" checked />
+            <span>Upload MP4 / AVI / MKV</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="file-source-mode" value="path" />
+            <span>Server Allowed Path</span>
+          </label>
+        </div>
+        <div id="file-upload-box">
+          <input id="modal-video-file" type="file" accept="video/mp4,video/x-msvideo,video/quicktime,video/x-matroska,video/webm" class="text-xs text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-[#cbd2de] file:bg-white file:text-xs file:font-medium" />
+          <p class="text-[11px] text-gray-500 mt-1">Prerecorded clips are clearly labeled and subject to server size (50 MB) and duration (600 s) limits.</p>
+        </div>
+        <div id="file-path-box" class="hidden">
+          <label for="modal-file-path" class="block text-xs font-medium text-gray-700 mb-1">Server Media Path</label>
+          <input id="modal-file-path" type="text" class="input w-full mono" placeholder="Visuals/ppe-detection-demo.mp4" />
+        </div>
+      </div>
+
+      <div id="modal-enabled-row" class="hidden flex items-center gap-2 text-xs text-gray-700">
+        <input id="modal-cam-enabled" type="checkbox" checked class="rounded border-gray-300" />
+        <label for="modal-cam-enabled">Enable this camera source for operation</label>
+      </div>
+
+      <!-- Connection Test Diagnostic Box -->
+      <div id="modal-test-result" class="hidden rounded-md border px-3 py-2 text-xs"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#e2e5eb]">
+        <button type="button" id="btn-modal-test-conn" class="btn btn-sm">Test Connection</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cancel-camera-modal" class="btn btn-sm">Cancel</button>
+          <button type="submit" id="btn-modal-save-cam" class="btn btn-primary btn-sm">Save Camera</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Camera Confirmation Dialog -->
+  <dialog id="delete-cam-dialog" class="app-dialog w-full max-w-sm" aria-labelledby="delete-cam-title">
+    <div class="panel-header">
+      <h3 id="delete-cam-title" class="text-sm font-semibold text-gray-900">Remove Camera Source</h3>
+    </div>
+    <div class="p-4 space-y-3">
+      <p id="delete-cam-message" class="text-xs text-gray-700">Are you sure you want to remove this camera source? Active streams will stop cleanly.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancel-delete-cam" class="btn btn-sm">Cancel</button>
+        <button type="button" id="confirm-delete-cam" class="btn btn-danger btn-sm">Delete Camera</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=3.1.0"></script>
+</body>
+</html>
