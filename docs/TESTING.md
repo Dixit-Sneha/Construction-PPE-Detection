@@ -29,7 +29,7 @@ python scripts/benchmark.py --frames 20
 
 ## 3. Verified Latest Test Results (2026-12-06)
 
-- **`pytest tests/ -q`**: **`87 passed in 13.06s`** (`0` failed, `0` skipped) across 14 unit and integration test modules.
+- **`pytest tests/ -q`**: **`87 passed in 16.12s`** (`0` failed, `0` skipped) across 14 unit and integration test modules.
 - **`ruff check`**: All active checks passed on modified/core Python modules.
 - **`bandit -r app/ -ll -q`**: Exit `0` (zero Medium or High severity findings).
 - **`pip-audit --local`**: No known vulnerabilities found.

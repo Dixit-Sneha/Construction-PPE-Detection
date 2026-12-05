@@ -59,6 +59,7 @@ Command executed on workspace demo footage (`Visuals/ppe-detection-demo.mp4`, `2
 **Measured Observations:**
 - Exporting YOLOv8 weights to ONNX Runtime reduced **mean CPU inference latency by 40.8%** (`143.44 ms -> 84.86 ms`), increased throughput **1.69×** (`6.97 -> 11.78 FPS`), and cut **p95 tail latency by 60.7%** (`255.33 ms -> 100.34 ms`).
 - Note that `PoseEstimator` also supports dual PyTorch / ONNX Runtime execution (`Model/yolo11n-pose.onnx`, exported via `scripts/export_onnx.py`): clean-CPU `benchmark.py --frames 20` measured PPE PyTorch `84.01 ms` (`11.90 FPS`, p95 `136.13 ms`) vs. PPE ONNX Runtime `77.85 ms` (`12.85 FPS`, p95 `96.07 ms`), and Pose PyTorch `69.77 ms` (`14.33 FPS`) vs. Pose ONNX Runtime `77.75 ms` (`12.86 FPS`), enabling full ONNX-only runtime execution without importing `ultralytics`.
+- Re-running `benchmark.py --frames 20` against the active `1280×714` site clip (`15,626` frames) while the live server simultaneously streamed ONNX inference yielded contended CPU timings: PPE PyTorch `200.74 ms` (`4.98 FPS`, p50 `92.80 ms`, p95 `477.57 ms`, `3.9` avg dets) vs. PPE ONNX Runtime `194.71 ms` (`5.14 FPS`, p50 `200.73 ms`, p95 `304.10 ms`, `4.1` avg dets), and Pose PyTorch `80.60 ms` (`12.41 FPS`, p95 `131.30 ms`) vs. Pose ONNX Runtime `163.42 ms` (`6.12 FPS`, p95 `299.77 ms`).
 
 ---
 

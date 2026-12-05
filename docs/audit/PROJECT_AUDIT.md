@@ -10,9 +10,9 @@
 ## 1. Executive Summary & Codebase Inventory
 
 A line-by-line inspection of the workspace establishes that the project has evolved far beyond the initial upstream `Construction-PPE-Detection` API prototype (last upstream commit `2dedf6e`). While it retains upstream model weights (`Model/ppe.pt`), visual media (`Visuals/*`), legacy scripts (`webcam.py`, `ppe-detection.ipynb`), and baseline module scaffolding, the active application comprises:
-- **Backend Python (`app/`)**: `6,768` lines of code across FastAPI routes, computer vision pipeline, camera lifecycle manager, SQLAlchemy async ORM, security/crypto utilities, and alerting.
+- **Backend Python (`app/`)**: `6,887` lines of code across FastAPI routes, computer vision pipeline, camera lifecycle manager, SQLAlchemy async ORM, security/crypto utilities, and alerting.
 - **Frontend UI (`app/static/`)**: `2,814` lines of HTML, CSS, and modular JavaScript implementing authentication, live monitoring, danger-zone drawing, fleet management, upload inspection, analytics charts, and incident workflows.
-- **Automated Tests (`tests/`)**: `1,996` lines of unit, integration, and security tests (`86` passing test cases).
+- **Automated Tests (`tests/`)**: `2,019` lines of unit, integration, and security tests (`87` passing test cases).
 - **Operational Tooling (`scripts/`, `docker/`, `.github/`)**: ONNX export, inference benchmarking, CLI user provisioning, hardened Docker builds, Dependabot, and CI workflows.
 
 ---

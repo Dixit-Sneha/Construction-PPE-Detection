@@ -14,7 +14,7 @@
 - **Certificate / Declaration / Acknowledgements:** `[INSERT INSTITUTIONAL CERTIFICATE & SIGNED DECLARATION TEMPLATES]`
 
 ## 2. Abstract
-SiteGuard is a security-hardened, real-time construction site safety monitoring platform that automates Personal Protective Equipment (PPE) compliance checks (`Hardhat`, `Safety Vest`, `Mask`) alongside spatial hazard detection (polygon danger-zone intrusions and worker–machinery proximity alerts). Built using FastAPI, SQLAlchemy, OpenCV, YOLOv8/ONNX Runtime, and COCO-17 pose estimation, the system incorporates SORT-style Hungarian multi-object tracking, 15-frame temporal majority voting, encrypted persistent RTSP/webcam/video camera onboarding, RBAC + IDOR access controls, and automated CSV/PDF safety audit reporting. Local CPU benchmarking measures a **40.8% inference latency reduction** with ONNX Runtime (`84.86 ms` vs. `143.44 ms` PyTorch, reaching `11.78 FPS`) alongside **`86/86` passing automated verification tests**.
+SiteGuard is a security-hardened, real-time construction site safety monitoring platform that automates Personal Protective Equipment (PPE) compliance checks (`Hardhat`, `Safety Vest`, `Mask`) alongside spatial hazard detection (polygon danger-zone intrusions and worker–machinery proximity alerts). Built using FastAPI, SQLAlchemy, OpenCV, YOLOv8/ONNX Runtime, and COCO-17 pose estimation, the system incorporates SORT-style Hungarian multi-object tracking, 15-frame temporal majority voting, encrypted persistent RTSP/webcam/video camera onboarding, RBAC + IDOR access controls, and automated CSV/PDF safety audit reporting. Local CPU benchmarking measures a **40.8% inference latency reduction** with ONNX Runtime (`84.86 ms` vs. `143.44 ms` PyTorch, reaching `11.78 FPS`) alongside **`87/87` passing automated verification tests**.
 
 ## 3. Introduction
 Manual supervision of large construction sites cannot continuously detect PPE non-compliance or crane/machinery boundary breaches across blind spots. Computer vision enables automated 24/7 monitoring, provided the software bridges model inference with trajectory stability, spatial rules, multi-camera resilience, and enterprise web security.
@@ -87,7 +87,7 @@ Six normalized relational tables in [models.py](file:///c:/Users/tarun.dixit/Dow
 REST + WebSocket endpoints under `/api/v1`: `/auth/*`, `/cameras/*` (CRUD, `/test`, `/test-connection`, `/discover/webcams`, `/upload-video`, `/start`, `/stop`, `/status`, `/snapshot`, `/stream`), `/cameras/{id}/zones/*`, `/violations/*` (list, resolve, CSV export, PDF report), `/analytics/*`, `/inference/*`, `/demo/start`, `/health`, `/metrics/prometheus`.
 
 ## 15. Testing
-`pytest` suite (`86/86` passing), Bandit (`0` Medium/High issues), `pip-audit` (`0` vulnerabilities), Ruff lint (`0` errors). Full breakdown in [TESTING_AND_EVALUATION.md](../testing/TESTING_AND_EVALUATION.md).
+`pytest` suite (`87/87` passing), Bandit (`0` Medium/High issues), `pip-audit` (`0` vulnerabilities), Ruff lint (`0` errors). Full breakdown in [TESTING_AND_EVALUATION.md](../testing/TESTING_AND_EVALUATION.md).
 
 ## 16. Results & Empirical Evaluation
 - **PyTorch CPU (`Model/ppe.pt`)**: `143.44 ms` mean (`6.97 FPS`)

@@ -167,9 +167,9 @@ pip-audit --local
 python scripts/benchmark.py --frames 20
 ```
 
-- **Automated Test Suite:** **`87 passed in 13.06s`** across unit, API integration, security hardening, and multi-camera suites.
+- **Automated Test Suite:** **`87 passed in 16.12s`** across unit, API integration, security hardening, and multi-camera suites.
 - **Static Security & Dependencies:** `bandit`: **0 Medium/High issues**; `pip-audit`: **0 known vulnerabilities**.
-- **Measured CPU Inference (`Visuals/ppe-detection-demo.mp4`, 20 frames):** PPE PyTorch `84.01 ms` (`11.90 FPS`, p95 `136.13 ms`) vs. **PPE ONNX Runtime `77.85 ms` (`12.85 FPS`, p95 `96.07 ms`)**; COCO-17 Pose PyTorch `69.77 ms` (`14.33 FPS`) vs. **Pose ONNX Runtime `77.75 ms` (`12.86 FPS`)**; simulated 15% dropout smoother ablation: **100% false-alarm reduction (`16 -> 0` frames)**.
+- **Measured CPU Inference (`Visuals/ppe-detection-demo.mp4`, 20 frames):** Clean idle-CPU runs measured PPE PyTorch `84.01 ms` (`11.90 FPS`, p95 `136.13 ms`) vs. **PPE ONNX Runtime `77.85 ms` (`12.85 FPS`, p95 `96.07 ms`)**, and COCO-17 Pose PyTorch `69.77 ms` (`14.33 FPS`) vs. Pose ONNX Runtime `77.75 ms` (`12.86 FPS`). Under simultaneous active-server CPU load on the `1280×714` site clip (`15,626` frames), PPE measured `200.74 ms` (`4.98 FPS`) PyTorch vs. `194.71 ms` (`5.14 FPS`) ONNX Runtime (`~8.8 FPS` reported on `/api/v1/health`), while simulated 15% dropout smoother ablation achieved **100.0% false-alarm reduction (`16 -> 0` frames)**.
 
 Full evaluation tables & boundaries: [docs/TESTING.md](docs/TESTING.md) · [docs/testing/TESTING_AND_EVALUATION.md](docs/testing/TESTING_AND_EVALUATION.md).
 

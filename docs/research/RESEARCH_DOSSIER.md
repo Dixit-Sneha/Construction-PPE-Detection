@@ -49,6 +49,6 @@ Construction remains one of the highest-fatality industrial sectors globally, dr
 
 ## 6. Evaluation Summary, Limitations & Future Work
 
-- **Verified Measurements**: `143.44 ms` -> `84.86 ms` mean latency (`11.78 FPS` ONNX CPU), `100%` simulated false-alarm suppression over `100` frames at `15%` drop rate, `86/86` passing functional & security tests, `0` Bandit High/Medium issues, `0` known CVEs (`pip-audit`).
+- **Verified Measurements**: `143.44 ms` -> `84.86 ms` mean latency (`11.78 FPS` clean ONNX CPU), `100%` simulated false-alarm suppression over `100` frames at `15%` drop rate, `87/87` passing functional & security tests, `0` Bandit High/Medium issues, `0` known CVEs (`pip-audit`).
 - **Limitations**: Inherited `Model/ppe.pt` detection accuracy (`Precision/Recall/mAP`) is unmeasured against a local held-out ground-truth dataset; 2D image proximity lacks calibrated camera homography to true meters; CPU inference throughput scales inversely with simultaneous streams.
 - **Future Work**: Field-annotated multi-site PPE benchmark validation, ONNX export of pose estimation, homography calibration for metric distances, and GPU/edge TensorRT execution.
